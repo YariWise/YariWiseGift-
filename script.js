@@ -68,31 +68,18 @@ function buildWheel() {
 }
 
 // вращение
-spinBtn.addEventListener('click', () => {
-    if (spinning) return;
-    spinning = true;
-    spinBtn.disabled = true;
-    resultEl.textContent = '';
-    if (tg) tg.HapticFeedback.impactOccurred('medium');
-
-    // решаем судьбу заранее: победа с вероятностью chance
-    const win = Math.random() * 100 < chance;
-    const winDeg = chance * 3.6;
-
-    // угол сектора, который должен встать под стрелку (стрелка сверху)
-    const sectorAngle = win
-        ? Math.random() * winDeg
-        : winDeg + Math.random() * (360 - winDeg);
-
-    // докручиваем: 5 полных оборотов плюс нужный угол
-    const base = rotation - (rotation % 360);
-    rotation = base + 360 * 5 + sectorAngle;
-    arrow.style.transform = 'translateX(-50%) rotate(' + rotation + 'deg)';
-
-    setTimeout(() => {
+setTimeout(() => {
         spinning = false;
         spinBtn.disabled = false;
         resultEl.textContent = win ? '🎉 Победа!' : 'Проигрыш';
         if (win && tg) tg.HapticFeedback.notificationOccurred('success');
-    }, 4100); // чуть больше, чем 4 секунды анимации
-});
+
+        // через 1,5 секунды плавно возвращаем стрелку в исходное положение
+        setTimeout(() => {
+            arrow.style.transition = 'none';
+            arrow.style.transform = 'rotate(0deg)';
+            rotation = 0;
+            void arrow.offsetWidth;
+            arrow.style.transition = 'transform 4s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        }, 1500);
+    }, 4100);
