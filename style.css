@@ -129,12 +129,12 @@ body {
 
 .arrow {
     position: absolute;
-    top: -85px;                     /* остриё чуть заходит на край колеса */
+    top: -50px;                     /* остриё чуть заходит на край колеса */
     left: 50%;
     transform: translateX(-50%);    /* центрирование до первого вращения */
-    width: 120px;
-    height: 90px;
-    transform-origin: 50% 225px;    /* ось вращения — центр колеса */
+    width: 70px;
+    height: 52px;
+    transform-origin: 50% 190px;    /* ось вращения — центр колеса */
     transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
     z-index: 2;
     filter: drop-shadow(0 0 6px #39ff14) drop-shadow(0 0 16px rgba(57, 255, 20, 0.55));
