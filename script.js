@@ -86,7 +86,7 @@ spinBtn.addEventListener('click', () => {
 
     // докручиваем: 5 полных оборотов плюс нужный угол
     const base = rotation - (rotation % 360);
-    rotation = base + 360 * 5 + (360 - sectorAngle);
+    rotation = base + 360 * 5 + sectorAngle;
     arrow.style.transform = 'translateX(-50%) rotate(' + rotation + 'deg)';
 
     setTimeout(() => {

@@ -124,7 +124,7 @@ body {
     border-radius: 50%;
     border: 2px solid #000000;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1); /* плавное затухание вращения */
+     /* плавное затухание вращения */
 }
 
 .arrow {
@@ -139,6 +139,7 @@ body {
     border-top: 22px solid #ffffff;   /* белый треугольник-стрелка сверху */
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
     z-index: 2;
+    transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
     transform-origin: 50% 150px;
 }
 
