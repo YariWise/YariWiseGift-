@@ -10,13 +10,18 @@ document.getElementById('upgradeBtn').addEventListener('click', () => {
   screenWheel.classList.remove('hidden');
 });
 
-// ===== Вращение стрелки =====
-const arrow = document.querySelector('.arrow');
+document.getElementById('backBtn').addEventListener('click', () => {
+  screenWheel.classList.add('hidden');
+  screenStart.classList.remove('hidden');
+});
+
+// ===== Вращение стрелки вокруг колеса =====
+const arrowWrap = document.querySelector('.arrow-wrap');
 
 document.getElementById('spinBtn').addEventListener('click', () => {
-  arrow.classList.remove('spin');
-  void arrow.offsetWidth;
-  arrow.classList.add('spin');
+  arrowWrap.classList.remove('spin');
+  void arrowWrap.offsetWidth; // перезапуск анимации
+  arrowWrap.classList.add('spin');
 });
 
 // ===== Тихий снег =====
