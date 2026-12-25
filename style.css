@@ -129,16 +129,22 @@ body {
 
 .arrow {
     position: absolute;
-    top: -55px;                     /* остриё чуть заходит на край колеса */
+    top: -48px;                     /* остриё в 3px от края колеса */
     left: 50%;
-    transform: translateX(-50%);    /* центрирование до первого вращения */
+    margin-left: -23.5px;           /* ровно половина ширины 47px — центрирование без translateX */
     width: 47px;
     height: 45px;
-    transform-origin: 50% 195px;    /* ось вращения — центр колеса */
+    transform-origin: 50% 188px;    /* ось вращения — центр колеса: 48 + 140 */
     transition: transform 4s cubic-bezier(0.2, 0.8, 0.2, 1);
     z-index: 2;
     filter: drop-shadow(0 0 6px #39ff14) drop-shadow(0 0 16px rgba(57, 255, 20, 0.55));
     pointer-events: none;
+}
+
+.arrow svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .arrow svg {
