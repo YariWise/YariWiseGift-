@@ -4,8 +4,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  /* матовый синий фон с более светлым центром */
-  background: radial-gradient(circle at center, #3D8BFF 0%, #1E6FE0 45%, #1554B0 100%);
+  overflow: hidden; /* чтобы не было прокрутки от снега */
+  /* тёмно-синий матовый фон со светлым центром */
+  background: radial-gradient(circle at center, #1E5FC4 0%, #14499B 45%, #0A2E66 100%);
 }
 
 #helloBtn {
@@ -18,8 +19,33 @@ body {
   font-weight: bold;
   font-family: sans-serif;
   cursor: pointer;
+  position: relative; /* кнопка поверх снега */
+  z-index: 2;
 }
 
 #helloBtn:active {
   background: #E0E0E0;
+}
+
+/* снежинка */
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  user-select: none;
+  pointer-events: none; /* снег не мешает нажимать кнопки */
+  z-index: 1;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
 }
