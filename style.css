@@ -139,6 +139,7 @@ body {
     border-top: 22px solid #ffffff;   /* белый треугольник-стрелка сверху */
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
     z-index: 2;
+    transform-origin: 50% 150px;
 }
 
 /* --- Кнопки шансов --- */

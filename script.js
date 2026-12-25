@@ -30,6 +30,7 @@ for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
 const mainScreen = document.getElementById('mainScreen');
 const upgradeScreen = document.getElementById('upgradeScreen');
 const wheel = document.getElementById('wheel');
+const arrow = document.getElementById('arrow');
 const spinBtn = document.getElementById('spinBtn');
 const backBtn = document.getElementById('backBtn');
 const resultEl = document.getElementById('result');
@@ -86,7 +87,7 @@ spinBtn.addEventListener('click', () => {
     // докручиваем: 5 полных оборотов плюс нужный угол
     const base = rotation - (rotation % 360);
     rotation = base + 360 * 5 + (360 - sectorAngle);
-    wheel.style.transform = 'rotate(' + rotation + 'deg)';
+    arrow.style.transform = 'translateX(-50%) rotate(' + rotation + 'deg)';
 
     setTimeout(() => {
         spinning = false;
