@@ -1,15 +1,29 @@
 body {
   margin: 0;
   height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden; /* чтобы не было прокрутки от снега */
+  overflow: hidden;
   /* тёмно-синий матовый фон со светлым центром */
   background: radial-gradient(circle at center, #1E5FC4 0%, #14499B 45%, #0A2E66 100%);
 }
 
-#helloBtn {
+/* Экраны */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  z-index: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Кнопка Upgrade */
+#upgradeBtn {
   background: #FFFFFF;
   color: #000000;
   border: none;
@@ -19,22 +33,88 @@ body {
   font-weight: bold;
   font-family: sans-serif;
   cursor: pointer;
-  position: relative; /* кнопка поверх снега */
-  z-index: 2;
 }
 
-#helloBtn:active {
+#upgradeBtn:active {
   background: #E0E0E0;
 }
 
-/* снежинка */
+/* Колесо */
+.wheel-wrap {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid #0A2E66;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+  /* 8 секторов чередующихся цветов */
+  background: conic-gradient(
+    #FFD54F 0deg 45deg,
+    #4FC3F7 45deg 90deg,
+    #FFD54F 90deg 135deg,
+    #4FC3F7 135deg 180deg,
+    #FFD54F 180deg 225deg,
+    #4FC3F7 225deg 270deg,
+    #FFD54F 270deg 315deg,
+    #4FC3F7 315deg 360deg
+  );
+}
+
+/* Стрелка */
+.arrow {
+  position: absolute;
+  top: -28px;              /* торчит над колесом */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-top: 30px solid #00FF88; /* неоново-зелёная стрелка, остриём вниз к колесу */
+  z-index: 3;
+  transform-origin: 50% 80%; /* точка, вокруг которой стрелка будет крутиться */
+}
+
+/* Анимация вращения стрелки */
+.arrow.spin {
+  animation: spinArrow 3s ease-out forwards;
+}
+
+@keyframes spinArrow {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(1800deg); } /* 5 оборотов */
+}
+
+/* Кнопка крутить */
+#spinBtn {
+  background: #FFFFFF;
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 40px;
+  font-size: 17px;
+  font-weight: bold;
+  font-family: sans-serif;
+  cursor: pointer;
+}
+
+#spinBtn:active {
+  background: #E0E0E0;
+}
+
+/* Снежинка */
 .snowflake {
   position: fixed;
   top: -20px;
   color: rgba(255, 255, 255, 0.8);
   font-size: 14px;
   user-select: none;
-  pointer-events: none; /* снег не мешает нажимать кнопки */
+  pointer-events: none;
   z-index: 1;
   animation-name: fall;
   animation-timing-function: linear;
@@ -42,10 +122,6 @@ body {
 }
 
 @keyframes fall {
-  0% {
-    transform: translateY(-20px);
-  }
-  100% {
-    transform: translateY(110vh);
-  }
+  0%   { transform: translateY(-20px); }
+  100% { transform: translateY(110vh); }
 }
