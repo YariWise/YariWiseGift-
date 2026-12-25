@@ -23,7 +23,7 @@ body {
     backdrop-filter: blur(12px) saturate(140%);
 
     /* светлая рамка и блик по краю, как у настоящего стекла */
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 2px solid #000000;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.45),  /* блик сверху */
         0 8px 24px rgba(0, 0, 0, 0.25);           /* мягкая тень под кнопкой */
@@ -63,4 +63,37 @@ body {
 @keyframes fall {
     0%   { transform: translateY(0) rotate(0deg); }
     100% { transform: translateY(110vh) rotate(360deg); }
+}/* --- Столбик кнопок --- */
+.btn-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;              /* расстояние между кнопками */
+}
+
+/* --- Кнопка Upgrade --- */
+.upgrade-btn {
+    /* то же стекло, что и у «Привет» */
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 2px solid #000000;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 8px 24px rgba(0, 0, 0, 0.25);
+
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    padding: 16px 48px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.upgrade-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 255, 255, 0.25);
 }
