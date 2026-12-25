@@ -13,7 +13,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 30px;
+  gap: 18px;
   z-index: 2;
 }
 
@@ -63,39 +63,71 @@ body {
   );
 }
 
-/* Обёртка стрелки: ровно накрывает колесо.
-   Вращается вокруг центра колеса — стрелка облетает его по кругу */
-.arrow-wrap {
+/* Зона выигрыша — рисуется поверх колеса */
+#winZone {
   position: absolute;
-  inset: 0;                 /* совпадает по размеру с .wheel-wrap */
-  z-index: 3;
-  transform-origin: 50% 50%; /* ось вращения — центр колеса */
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Сама стрелка: ровный неоновый указатель над колесом, остриём вниз */
+/* Обёртка стрелки */
+.arrow-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform-origin: 50% 50%;
+}
+
+/* Стрелка */
 .arrow {
   position: absolute;
   top: -30px;
   left: 50%;
-  margin-left: -14px;       /* ровно по центру, без сдвигов */
+  margin-left: -14px;
   width: 28px;
   height: 46px;
   background: #00FF88;
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.7); /* лёгкое неоновое свечение */
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.7);
   clip-path: polygon(50% 100%, 88% 30%, 100% 0, 0 0, 12% 30%);
 }
 
-/* Анимация облёта вокруг колеса */
-.arrow-wrap.spin {
-  animation: orbitArrow 3s ease-out forwards;
+/* Результат */
+#result {
+  min-height: 24px;
+  font-size: 20px;
+  font-weight: bold;
+  font-family: sans-serif;
+  color: #FFFFFF;
 }
 
-@keyframes orbitArrow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(1800deg); } /* 5 оборотов, заканчивает в исходной точке */
+#result.win  { color: #00FF88; }
+#result.lose { color: #FF6B6B; }
+
+/* Кнопки множителей */
+.multipliers {
+  display: flex;
+  gap: 8px;
 }
 
-/* Кнопки управления */
+.mult-btn {
+  background: #FFFFFF;
+  color: #000000;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: sans-serif;
+  cursor: pointer;
+}
+
+.mult-btn.active {
+  background: #00E676;   /* выбранный множитель подсвечен зелёным */
+  border-color: #00FF88;
+}
+
 #spinBtn,
 #backBtn {
   background: #FFFFFF;
