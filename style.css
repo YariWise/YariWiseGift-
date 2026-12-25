@@ -1,15 +1,16 @@
 body {
   margin: 0;
-  background: #1E6FE0; /* синий фон */
+  height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  /* матовый синий фон с более светлым центром */
+  background: radial-gradient(circle at center, #3D8BFF 0%, #1E6FE0 45%, #1554B0 100%);
 }
 
 #helloBtn {
-  background: #FFFFFF;      /* белая кнопка */
-  color: #000000;           /* чёрный текст */
+  background: #FFFFFF;
+  color: #000000;
   border: none;
   border-radius: 12px;
   padding: 16px 48px;
@@ -20,5 +21,5 @@ body {
 }
 
 #helloBtn:active {
-  background: #E0E0E0;      /* затемнение при нажатии */
+  background: #E0E0E0;
 }
