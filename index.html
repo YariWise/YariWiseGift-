@@ -1,40 +1,31 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Мини-приложение</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Апгрейд</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="screen" id="mainScreen">
-        <div class="btn-col">
-            <button class="hello-btn" id="helloBtn">Привет</button>
-            <button class="upgrade-btn" id="upgradeBtn">Upgrade</button>
-        </div>
-    </div>
 
-    <div class="screen hidden" id="upgradeScreen">
-        <div class="wheel-wrap">
-            <div class="wheel" id="wheel"></div>
-            <div class="arrow" id="arrow">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M46 0 L54 0 C54 14 70 20 100 22 L50 100 L0 22 C30 20 46 14 46 0 Z"
-                          fill="#39ff14" stroke="#052d05" stroke-width="2"/>
-                </svg>
-            </div>
-        </div>
-        <div class="chances">
-            <button class="chance-btn active" data-chance="25">25%</button>
-            <button class="chance-btn" data-chance="50">50%</button>
-            <button class="chance-btn" data-chance="75">75%</button>
-            <button class="chance-btn" data-chance="90">90%</button>
-        </div>
-        <button class="spin-btn" id="spinBtn">Крутить</button>
-        <div class="result" id="result"></div>
-        <button class="back-btn" id="backBtn">← Назад</button>
+  <div class="wheel-wrap">
+    <div class="wheel">
+      <!-- твои сектора, оставь как у тебя сейчас -->
     </div>
-    <script src="script.js"></script>
+    <div class="arrow" id="arrow"></div>
+  </div>
+
+  <div class="chances">
+    <button class="chance-btn" data-chance="25">25%</button>
+    <button class="chance-btn" data-chance="50">50%</button>
+    <button class="chance-btn" data-chance="75">75%</button>
+    <button class="chance-btn" data-chance="90">90%</button>
+  </div>
+
+  <button class="upgrade-btn" id="spinBtn">Upgrade</button>
+
+  <p id="result"></p>
+
+  <script src="script.js"></script>
 </body>
-</html> 
+</html>

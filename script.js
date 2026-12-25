@@ -1,85 +1,50 @@
-const tg = window.Telegram?.WebApp;
-if (tg) {
-    tg.ready();      // сообщаем Telegram, что приложение загрузилось
-    tg.expand();     // растягиваем окно на весь экран
-}
-
-const btn = document.getElementById('helloBtn');
-btn.addEventListener('click', () => {
-    if (tg) {
-        tg.HapticFeedback.impactOccurred('light'); // лёгкая вибрация
-    }
-    btn.textContent = 'Привет, ' + (tg?.initDataUnsafe?.user?.first_name || 'друг') + '!';
-});// --- Снежинки ---
-const SNOWFLAKE_COUNT = 30;
-
-for (let i = 0; i < SNOWFLAKE_COUNT; i++) {
-    const flake = document.createElement('div');
-    flake.className = 'snowflake';
-    flake.textContent = '❄';
-
-    // случайный размер, позиция, скорость
-    const size = 10 + Math.random() * 20;          // от 10 до 30 пикселей
-    flake.style.fontSize = size + 'px';
-    flake.style.left = Math.random() * 100 + 'vw'; // случайная ширина экрана
-    flake.style.animationDuration = (5 + Math.random() * 8) + 's'; // 5–13 сек падения
-    flake.style.animationDelay = -Math.random() * 13 + 's';        // старт со смещением
-
-    document.body.appendChild(flake);
-}// --- Экран Upgrade ---
-const mainScreen = document.getElementById('mainScreen');
-const upgradeScreen = document.getElementById('upgradeScreen');
-const wheel = document.getElementById('wheel');
-const arrow = document.getElementById('arrow');
 const spinBtn = document.getElementById('spinBtn');
-const backBtn = document.getElementById('backBtn');
+const arrow = document.getElementById('arrow');
 const resultEl = document.getElementById('result');
+const tg = window.Telegram && window.Telegram.WebApp;
 
-let chance = 25;      // текущий шанс (по умолчанию 25%)
-let rotation = 0;     // суммарный поворот колеса
-let spinning = false; // крутится ли колесо прямо сейчас
+let chance = 25;   // стартовый шанс
+let rotation = 0;
+let spinning = false;
 
-upgradeBtn.addEventListener('click', () => {
-    mainScreen.classList.add('hidden');
-    upgradeScreen.classList.remove('hidden');
-    buildWheel();
-});
-
-backBtn.addEventListener('click', () => {
-    upgradeScreen.classList.add('hidden');
-    mainScreen.classList.remove('hidden');
-});
-
-// выбор шанса
+// кнопки выбора шанса
 document.querySelectorAll('.chance-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        if (spinning) return;
-        document.querySelectorAll('.chance-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        chance = Number(btn.dataset.chance);
-        buildWheel();
-    });
+  btn.addEventListener('click', () => {
+    chance = Number(btn.dataset.chance);
+  });
 });
 
-// рисуем колесо: зелёный сектор = шанс, остальное — стекло
-function buildWheel() {
-    const deg = chance * 3.6; // 100% = 360 градусов
-    wheel.style.background = 'conic-gradient(#2ecc71 0deg ' + deg + 'deg, rgba(255,255,255,0.15) ' + deg + 'deg 360deg)';
-}
+spinBtn.addEventListener('click', () => {
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    resultEl.textContent = '';
+    if (tg) tg.HapticFeedback.impactOccurred('medium');
 
-// вращение
-setTimeout(() => {
+    const win = Math.random() * 100 < chance;
+    const winDeg = chance * 3.6;
+
+    const sectorAngle = win
+        ? Math.random() * winDeg
+        : winDeg + Math.random() * (360 - winDeg);
+
+    const base = rotation - (rotation % 360);
+    const delta = (sectorAngle - 270 + 360) % 360;
+    rotation = base + 360 * 5 + delta;
+    arrow.style.transform = 'translateX(-50%) rotate(' + rotation + 'deg)';
+
+    setTimeout(() => {
         spinning = false;
         spinBtn.disabled = false;
-        resultEl.textContent = win ? '🎉 Победа!' : 'Проигрыш';
+        resultEl.textContent = win ? 'Победа!' : 'Проигрыш';
         if (win && tg) tg.HapticFeedback.notificationOccurred('success');
 
-        // через 1,5 секунды плавно возвращаем стрелку в исходное положение
         setTimeout(() => {
             arrow.style.transition = 'none';
-            arrow.style.transform = 'rotate(0deg)';
+            arrow.style.transform = 'translateX(-50%)';
             rotation = 0;
             void arrow.offsetWidth;
             arrow.style.transition = 'transform 4s cubic-bezier(0.2, 0.8, 0.2, 1)';
         }, 1500);
     }, 4100);
+});
