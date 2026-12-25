@@ -6,17 +6,16 @@ const screenStart = document.getElementById('screen-start');
 const screenWheel = document.getElementById('screen-wheel');
 
 document.getElementById('upgradeBtn').addEventListener('click', () => {
-  screenStart.classList.add('hidden');   // прячем первый экран
-  screenWheel.classList.remove('hidden'); // показываем колесо
+  screenStart.classList.add('hidden');
+  screenWheel.classList.remove('hidden');
 });
 
-// ===== Вращение стрелки по нажатию =====
+// ===== Вращение стрелки =====
 const arrow = document.querySelector('.arrow');
 
 document.getElementById('spinBtn').addEventListener('click', () => {
-  // сброс анимации, чтобы можно было крутить снова
   arrow.classList.remove('spin');
-  void arrow.offsetWidth; // хитрость: перезапуск CSS-анимации
+  void arrow.offsetWidth;
   arrow.classList.add('spin');
 });
 
