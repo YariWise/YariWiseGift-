@@ -105,14 +105,16 @@ setInterval(createSnow, 250);
 const wheelArea = document.querySelector('.wheel-area');
 
 if (wheelArea) {
-  const tickCount = 32; // было 16 — стало вдвое больше
+  const tickCount = 64; // теперь полосочек вдвое больше
+
 
   const radius = 123;         // на каком расстоянии от центра
 
     for (let i = 0; i < tickCount; i++) {
     const tick = document.createElement('div');
     tick.classList.add('tick');
-    const angle = (360 / tickCount) * i + 11.25;
+    const angle = (360 / tickCount) * i + 360 / tickCount / 2;
+
     // метки между секторами, чтобы не попадать под стрелку
 
     tick.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius}px)`;
