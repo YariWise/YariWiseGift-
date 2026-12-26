@@ -95,7 +95,7 @@ const wheelArea = document.querySelector('.wheel-area');
 
 if (wheelArea) {
   const tickCount = 16;        // сколько иголочек по кругу
-  const radius = 122;         // на каком расстоянии от центра
+  const radius = 121;         // на каком расстоянии от центра
 
   for (let i = 0; i < tickCount; i++) {
     const tick = document.createElement('div');
