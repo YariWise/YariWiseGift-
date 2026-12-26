@@ -3,10 +3,12 @@ tg.ready();
 
 const snowContainer = document.getElementById('snow-container');
 
-// Кнопки — только на главной странице
+// ----- Общие элементы обеих страниц -----
 const helloBtn = document.getElementById('helloBtn');
 const upgradeBtn = document.getElementById('upgradeBtn');
+const backBtn = document.getElementById('backBtn');
 
+// Кнопка «Привет» — только на главной
 if (helloBtn) {
   helloBtn.addEventListener('click', () => {
     console.log('Кнопка Привет нажата');
@@ -14,18 +16,32 @@ if (helloBtn) {
   });
 }
 
-// Upgrade — открывает отдельную страницу
+// Кнопка «Upgrade» — переход на страницу upgrade.html
 if (upgradeBtn) {
   upgradeBtn.addEventListener('click', () => {
     if (tg) tg.HapticFeedback.impactOccurred('medium');
-    // Переход на вторую страницу.
-    // Путь рассчитывается от текущего адреса, так что работает и локально, и на GitHub Pages
     const upgradeUrl = new URL('upgrade.html', window.location.href);
     window.location.href = upgradeUrl.href;
   });
 }
 
-// Снегопад
+// Кнопка «Назад» — возврат на index.html
+if (backBtn) {
+  backBtn.addEventListener('click', goBack);
+
+  // Плюс родная кнопка «Назад» Telegram (появится в шапке Mini App)
+  tg.BackButton.show();
+  tg.BackButton.onClick(goBack);
+}
+
+function goBack() {
+  if (tg) tg.HapticFeedback.impactOccurred('light');
+  tg.BackButton.hide();
+  const homeUrl = new URL('index.html', window.location.href);
+  window.location.href = homeUrl.href;
+}
+
+// ----- Снегопад -----
 function createSnow() {
   const flake = document.createElement('div');
   flake.classList.add('snowflake');
