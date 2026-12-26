@@ -3,7 +3,7 @@ body, html {
   padding: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden; /* чтобы не было полос прокрутки */
+  overflow: hidden;
   font-family: Arial, sans-serif;
 }
 
@@ -11,9 +11,9 @@ body, html {
   width: 100%;
   height: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* Синий матовый фон с градиентом: темнее по краям, светлее в центре */
   background: linear-gradient(
     to bottom,
     #0a1f3d 0%,
@@ -28,13 +28,19 @@ body, html {
 .btn {
   padding: 16px 32px;
   font-size: 18px;
-  color: #000000; /* чёрный текст */
-  background-color: #ffffff; /* белая кнопка */
+  color: #000000;
+  background-color: #ffffff;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transition: transform 0.15s, box-shadow 0.15s;
+  margin-bottom: 16px;
+}
+
+/* Вторая кнопка — чуть темнее, чтобы визуально отличалась */
+.btn-secondary {
+  background-color: #e0e0e0;
 }
 
 .btn:active {
@@ -42,10 +48,35 @@ body, html {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* Снежинка */
+/* Модальное окно — затемнение + карточка */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 80%;
+  width: 90%;
+}
+
 .snowflake {
   position: absolute;
-  top: -10px;
   color: #ffffff;
   font-size: 14px;
   user-select: none;

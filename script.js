@@ -1,26 +1,37 @@
 const tg = window.Telegram.WebApp;
 tg.ready();
 
-const btn = document.getElementById('helloBtn');
+const helloBtn = document.getElementById('helloBtn');
+const upgradeBtn = document.getElementById('upgradeBtn');
+const modal = document.getElementById('upgrade-modal');
+const closeModalBtn = document.getElementById('closeModalBtn');
 const snowContainer = document.getElementById('snow-container');
 
-btn.addEventListener('click', () => {
-  console.log('Кнопка нажата');
+// Кнопка «Привет» — пока просто лог
+helloBtn.addEventListener('click', () => {
+  console.log('Кнопка Привет нажата');
   if (tg) tg.HapticFeedback.impactOccurred('medium');
 });
 
+// Кнопка Upgrade — открывает окно
+upgradeBtn.addEventListener('click', () => {
+  modal.classList.remove('hidden');
+  if (tg) tg.HapticFeedback.impactOccurred('medium');
+});
+
+// Закрыть окно
+closeModalBtn.addEventListener('click', () => {
+  modal.classList.add('hidden');
+});
+
+// Снегопад (теперь снежинки не скапливаются наверху)
 function createSnow() {
   const flake = document.createElement('div');
   flake.classList.add('snowflake');
   flake.textContent = '❄';
 
-  // Случайная позиция по горизонтали
   flake.style.left = Math.random() * 100 + 'vw';
-
-  // Старт чуть ниже верхнего края (от 0 до 10vh) — так не будет «толпы» наверху
   const startTop = Math.random() * 10 + 'vh';
-
-  // Длительность падения: от 4 до 8 секунд (чтобы скорости были разными)
   const fallDuration = Math.random() * 4 + 4;
 
   flake.animate(
@@ -40,5 +51,4 @@ function createSnow() {
   flake.addEventListener('animationend', () => flake.remove());
 }
 
-// Чуть реже создаём снежинки — так будет спокойнее и без «кучи» наверху
 setInterval(createSnow, Math.random() * 200 + 200);
