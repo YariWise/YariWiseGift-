@@ -94,8 +94,8 @@ setInterval(createSnow, 250);
 const wheelArea = document.querySelector('.wheel-area');
 
 if (wheelArea) {
-  const tickCount = 8;        // сколько иголочек по кругу
-  const radius = 108;         // на каком расстоянии от центра
+  const tickCount = 16;        // сколько иголочек по кругу
+  const radius = 98;         // на каком расстоянии от центра
 
   for (let i = 0; i < tickCount; i++) {
     const tick = document.createElement('div');
