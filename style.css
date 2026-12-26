@@ -221,4 +221,10 @@ body, html {
   pointer-events: none;
   z-index: 3;
 }
+/* Пока колесо крутится — кнопка «Назад» не работает */
+body.spinning .btn-back {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: default;
+}
 

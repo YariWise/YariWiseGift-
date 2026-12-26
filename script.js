@@ -49,26 +49,37 @@ let spinning = false;
 
 if (pointer && spinBtn) {
   spinBtn.addEventListener('click', () => {
-    if (spinning) return; // пока крутится — не реагируем
-    spinning = true;
-    spinBtn.disabled = true;
+  // Сразу скрываем системную кнопку Telegram, чтобы её нельзя было нажать
+  if (tg) tg.BackButton.hide();
 
-    if (tg) tg.HapticFeedback.impactOccurred('medium');
+  // Добавляем класс на body (на случай, если позже добавишь свою HTML-кнопку)
+  document.body.classList.add('spinning');
 
-    // 4–7 полных оборотов + случайный угол от 0 до 360
-    const turns = 4 + Math.random() * 3;
-    const randomAngle = Math.random() * 360;
-    rotation += turns * 360 + randomAngle;
+  if (spinning) return; // защита от двойного клика
+  spinning = true;
+  spinBtn.disabled = true;
 
-    pointer.style.transform = `rotate(${rotation}deg)`;
+  if (tg) tg.HapticFeedback.impactOccurred('medium');
 
-    // Через 5.2 секунды снова разрешаем крутить
-    setTimeout(() => {
-      spinning = false;
-      spinBtn.disabled = false;
-    }, 5200);
-  });
+  const turns = 4 + Math.random() * 3;
+  const randomAngle = Math.random() * 360;
+  rotation += turns * 360 + randomAngle;
+
+  pointer.style.transform = `rotate(\${rotation}deg)`;
+
+  setTimeout(() => {
+    spinBtn.disabled = false;
+    spinning = false;
+
+    // Возвращаем системную кнопку Telegram
+    if (tg) tg.BackButton.show();
+
+    // Убираем класс
+    document.body.classList.remove('spinning');
+  }, 5200);
+});
 }
+
 
 // ----- Снегопад -----
 function createSnow() {
