@@ -4,14 +4,11 @@ tg.ready();
 const btn = document.getElementById('helloBtn');
 const snowContainer = document.getElementById('snow-container');
 
-// Кнопка «Привет»
 btn.addEventListener('click', () => {
-  // Здесь будет логика твоего приложения (например, переход на экран с колесом)
   console.log('Кнопка нажата');
   if (tg) tg.HapticFeedback.impactOccurred('medium');
 });
 
-// Снегопад
 function createSnow() {
   const flake = document.createElement('div');
   flake.classList.add('snowflake');
@@ -20,11 +17,15 @@ function createSnow() {
   // Случайная позиция по горизонтали
   flake.style.left = Math.random() * 100 + 'vw';
 
-  // Анимация падения
-  const fallDuration = Math.random() * 3 + 5; // 5–8 секунд
+  // Старт чуть ниже верхнего края (от 0 до 10vh) — так не будет «толпы» наверху
+  const startTop = Math.random() * 10 + 'vh';
+
+  // Длительность падения: от 4 до 8 секунд (чтобы скорости были разными)
+  const fallDuration = Math.random() * 4 + 4;
+
   flake.animate(
     [
-      { top: '-10px', opacity: 1 },
+      { top: startTop, opacity: 1 },
       { top: '110vh', opacity: 0 }
     ],
     {
@@ -36,9 +37,8 @@ function createSnow() {
 
   snowContainer.appendChild(flake);
 
-  // Удалить снежинку после анимации
   flake.addEventListener('animationend', () => flake.remove());
 }
 
-// Создаём снежинки каждые 150–300 мс
-setInterval(createSnow, Math.random() * 150 + 150);
+// Чуть реже создаём снежинки — так будет спокойнее и без «кучи» наверху
+setInterval(createSnow, Math.random() * 200 + 200);
