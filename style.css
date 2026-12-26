@@ -237,7 +237,7 @@ body.spinning .btn-back {
   height: 260px;
   transform: translate(-50%, -50%) rotate(135deg);
   border-radius: 50%;
-  border: 2px solid transparent;
+  border: 19px solid transparent;
   border-top-color: #2ecc71;
   border-right-color: #2ecc71;
   pointer-events: none;
