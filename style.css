@@ -41,46 +41,22 @@ body, html {
   z-index: 2;
 }
 
-/* Стеклянная кнопка */
+/* Стеклянная кнопка — без бликов */
 .btn {
   padding: 16px 0;
   width: 220px;
   font-size: 18px;
   font-weight: 600;
-  color: #ffffff; /* белый текст на стекле */
+  color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  background: rgba(255, 255, 255, 0.15); /* полупрозрачное «стекло» */
+  background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 14px;
   cursor: pointer;
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px); /* для старых WebView */
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4); /* блик сверху */
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-}
-
-/* Блик поперёк кнопки — как отражение на стекле */
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 10%;
-  width: 40%;
-  height: 45%;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.35),
-    rgba(255, 255, 255, 0)
-  );
-  border-radius: 14px 14px 50% 50%;
-  pointer-events: none;
-}
-
-.btn {
-  position: relative;
-  overflow: hidden;
 }
 
 .btn:hover {
@@ -90,7 +66,7 @@ body, html {
 .btn:active {
   transform: scale(0.96);
   background: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Модальное окно */
@@ -130,7 +106,7 @@ body, html {
   color: #ffffff;
 }
 
-/* Кнопка «Закрыть» в модалке — тоже стеклянная */
+/* Кнопка «Закрыть» в модалке */
 .modal-content .btn {
   width: 100%;
   margin-top: 8px;
