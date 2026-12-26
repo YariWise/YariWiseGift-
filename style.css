@@ -110,22 +110,14 @@ body, html {
   height: 260px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.5);
-  background: conic-gradient(
-    rgba(255, 255, 255, 0.18) 0deg 45deg,
-    rgba(255, 255, 255, 0.05) 45deg 90deg,
-    rgba(255, 255, 255, 0.18) 90deg 135deg,
-    rgba(255, 255, 255, 0.05) 135deg 180deg,
-    rgba(255, 255, 255, 0.18) 180deg 225deg,
-    rgba(255, 255, 255, 0.05) 225deg 270deg,
-    rgba(255, 255, 255, 0.18) 270deg 315deg,
-    rgba(255, 255, 255, 0.05) 315deg 360deg
-  );
+  background: rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.35),
     inset 0 0 40px rgba(255, 255, 255, 0.08);
 }
+
 
 /* Центр колеса — стеклянная «кнопка» */
 .wheel::after {
