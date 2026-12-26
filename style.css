@@ -41,7 +41,7 @@ body, html {
   z-index: 2;
 }
 
-/* Стеклянная кнопка — без бликов */
+/* Стеклянная кнопка */
 .btn {
   padding: 16px 0;
   width: 220px;
@@ -67,49 +67,6 @@ body, html {
   transform: scale(0.96);
   background: rgba(255, 255, 255, 0.3);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Модальное окно */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-  backdrop-filter: blur(4px);
-}
-
-.modal.hidden {
-  display: none;
-}
-
-.modal-content {
-  background: rgba(255, 255, 255, 0.12);
-  padding: 24px;
-  border-radius: 16px;
-  text-align: center;
-  width: 90%;
-  max-width: 340px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
-.modal-content h2,
-.modal-content p {
-  color: #ffffff;
-}
-
-/* Кнопка «Закрыть» в модалке */
-.modal-content .btn {
-  width: 100%;
-  margin-top: 8px;
 }
 
 /* Снежинка */
