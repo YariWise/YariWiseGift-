@@ -157,16 +157,17 @@ body, html {
 .pointer::before {
   content: '';
   position: absolute;
-  top: -6px;
+  bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
   border-left: 12px solid transparent;
   border-right: 12px solid transparent;
-  border-top: 26px solid rgba(255, 255, 255, 0.9);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  border-bottom: 26px solid rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.3));
 }
+
 
 /* Снежинка */
 .snowflake {
