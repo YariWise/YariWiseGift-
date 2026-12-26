@@ -33,7 +33,16 @@ body, html {
   z-index: 1;
 }
 
-/* Стеклянные кнопки */
+/* Кнопки стоят столбиком по центру */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 2;
+}
+
+/* Стеклянная кнопка */
 .btn {
   padding: 16px 0;
   width: 220px;
