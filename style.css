@@ -112,7 +112,15 @@ body, html {
   box-sizing: border-box;
 
   border: 2px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.12);
+    background:
+    radial-gradient(
+      circle at center,
+      transparent 0 109px,
+      rgba(0, 0, 0, 0.9) 110px 129px,
+      transparent 130px
+    ),
+    rgba(255, 255, 255, 0.12);
+
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow:
@@ -144,7 +152,8 @@ body, html {
   width: 220px;
   height: 220px;
   transform: translate(-50%, -50%);
-  border: 2px solid rgba(0, 0, 0, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+
   border-radius: 50%;
   pointer-events: none;
   z-index: 2;
