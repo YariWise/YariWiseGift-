@@ -33,7 +33,7 @@ body, html {
   z-index: 1;
 }
 
-/* Кнопки стоят столбиком по центру */
+/* Кнопки стоят столбиком по центру (для главной) */
 .buttons-container {
   display: flex;
   flex-direction: column;
@@ -79,7 +79,17 @@ body, html {
   z-index: 10;
 }
 
-/* Колесо */
+/* Кнопка «Крутить» — под колесом */
+.btn-spin {
+  margin-top: 24px;
+}
+
+.btn-spin:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Колесо и стрелка живут в одной области */
 .wheel-wrapper {
   position: relative;
   z-index: 2;
@@ -88,18 +98,13 @@ body, html {
   align-items: center;
 }
 
-/* Стрелка над колесом */
-.wheel-pointer {
-  width: 0;
-  height: 0;
-  border-left: 14px solid transparent;
-  border-right: 14px solid transparent;
-  border-top: 24px solid rgba(255, 255, 255, 0.8);
-  margin-bottom: 8px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+.wheel-area {
+  position: relative;
+  width: 260px;
+  height: 260px;
 }
 
-/* Само колесо: стеклянный круг с пустыми секторами */
+/* Само колесо — теперь НЕВРАЩАЮЩЕЕСЯ */
 .wheel {
   width: 260px;
   height: 260px;
@@ -120,7 +125,6 @@ body, html {
   box-shadow:
     0 8px 30px rgba(0, 0, 0, 0.35),
     inset 0 0 40px rgba(255, 255, 255, 0.08);
-  position: relative;
 }
 
 /* Центр колеса — стеклянная «кнопка» */
@@ -136,6 +140,32 @@ body, html {
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Стрелка: слой размером с колесо, вращается вокруг центра */
+.pointer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+
+  /* Плавное вращение с замедлением */
+  transition: transform 5s cubic-bezier(0.15, 0.75, 0.25, 1);
+}
+
+/* Сам кончик стрелки — наверху, направлен вниз к краю колеса */
+.pointer::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 26px solid rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 /* Снежинка */

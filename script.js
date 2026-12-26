@@ -3,7 +3,7 @@ tg.ready();
 
 const snowContainer = document.getElementById('snow-container');
 
-// ----- Общие элементы обеих страниц -----
+// ----- Общие элементы страниц -----
 const helloBtn = document.getElementById('helloBtn');
 const upgradeBtn = document.getElementById('upgradeBtn');
 const backBtn = document.getElementById('backBtn');
@@ -29,7 +29,6 @@ if (upgradeBtn) {
 if (backBtn) {
   backBtn.addEventListener('click', goBack);
 
-  // Плюс родная кнопка «Назад» Telegram (появится в шапке Mini App)
   tg.BackButton.show();
   tg.BackButton.onClick(goBack);
 }
@@ -39,6 +38,36 @@ function goBack() {
   tg.BackButton.hide();
   const homeUrl = new URL('index.html', window.location.href);
   window.location.href = homeUrl.href;
+}
+
+// ----- Стрелка: вращение -----
+const pointer = document.getElementById('pointer');
+const spinBtn = document.getElementById('spinBtn');
+
+let rotation = 0;   // накопленный угол поворота стрелки
+let spinning = false;
+
+if (pointer && spinBtn) {
+  spinBtn.addEventListener('click', () => {
+    if (spinning) return; // пока крутится — не реагируем
+    spinning = true;
+    spinBtn.disabled = true;
+
+    if (tg) tg.HapticFeedback.impactOccurred('medium');
+
+    // 4–7 полных оборотов + случайный угол от 0 до 360
+    const turns = 4 + Math.random() * 3;
+    const randomAngle = Math.random() * 360;
+    rotation += turns * 360 + randomAngle;
+
+    pointer.style.transform = `rotate(${rotation}deg)`;
+
+    // Через 5.2 секунды снова разрешаем крутить
+    setTimeout(() => {
+      spinning = false;
+      spinBtn.disabled = false;
+    }, 5200);
+  });
 }
 
 // ----- Снегопад -----

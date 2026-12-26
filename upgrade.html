@@ -12,10 +12,14 @@
     <!-- Кнопка назад наверху -->
     <button id="backBtn" class="btn btn-back">← Назад</button>
 
-    <!-- Пустое колесо -->
+    <!-- Колесо -->
     <div class="wheel-wrapper">
-      <div class="wheel-pointer"></div>
-      <div class="wheel" id="wheel"></div>
+      <div class="wheel-area">
+        <div class="wheel"></div>
+        <!-- Стрелка, которая крутится поверх колеса -->
+        <div class="pointer" id="pointer"></div>
+      </div>
+      <button id="spinBtn" class="btn btn-spin">Крутить</button>
     </div>
 
     <div id="snow-container"></div>
