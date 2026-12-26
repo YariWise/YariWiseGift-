@@ -234,8 +234,8 @@ body.spinning .btn-back {
   top: 50%;
   left: 50%;
   box-sizing: border-box;
-  width: 256px;    /* было 260 — отступили 2px с каждой стороны под белую окантовку */
-  height: 256px;   /* было 260 */
+  width: 260px;    /* было 256 */
+  height: 260px;   /* было 256 */
   transform: translate(-50%, -50%) rotate(135deg);
   border-radius: 50%;
   border: 19px solid transparent;
