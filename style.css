@@ -233,8 +233,8 @@ body.spinning .btn-back {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 260px;   /* внешний диаметр колеса — подгони под своё */
-  height: 260px;
+  width: 220px;   /* внешний диаметр колеса — подгони под своё */
+  height: 220px;
   transform: translate(-50%, -50%) rotate(-45deg);
   border-radius: 50%;
   border: 12px solid transparent;   /* толщина чёрной полосы — подгони */
