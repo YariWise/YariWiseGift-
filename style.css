@@ -25,6 +25,14 @@ body, html {
   position: relative;
 }
 
+/* Контейнер для кнопок, чтобы они были ровно по центру */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10;
+}
+
 .btn {
   padding: 16px 32px;
   font-size: 18px;
@@ -35,10 +43,8 @@ body, html {
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   transition: transform 0.15s, box-shadow 0.15s;
-  margin-bottom: 16px;
 }
 
-/* Вторая кнопка — чуть темнее, чтобы визуально отличалась */
 .btn-secondary {
   background-color: #e0e0e0;
 }
@@ -48,7 +54,7 @@ body, html {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
-/* Модальное окно — затемнение + карточка */
+/* Стили модального окна */
 .modal {
   position: fixed;
   top: 0;
@@ -60,6 +66,7 @@ body, html {
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  backdrop-filter: blur(4px); /* Лёгкое размытие фона */
 }
 
 .modal.hidden {
@@ -73,6 +80,7 @@ body, html {
   text-align: center;
   max-width: 80%;
   width: 90%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .snowflake {

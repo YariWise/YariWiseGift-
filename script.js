@@ -7,24 +7,28 @@ const modal = document.getElementById('upgrade-modal');
 const closeModalBtn = document.getElementById('closeModalBtn');
 const snowContainer = document.getElementById('snow-container');
 
-// Кнопка «Привет» — пока просто лог
-helloBtn.addEventListener('click', () => {
-  console.log('Кнопка Привет нажата');
-  if (tg) tg.HapticFeedback.impactOccurred('medium');
-});
+// Проверка наличия элементов перед навешиванием событий
+if (helloBtn) {
+  helloBtn.addEventListener('click', () => {
+    console.log('Кнопка Привет нажата');
+    if (tg) tg.HapticFeedback.impactOccurred('medium');
+  });
+}
 
-// Кнопка Upgrade — открывает окно
-upgradeBtn.addEventListener('click', () => {
-  modal.classList.remove('hidden');
-  if (tg) tg.HapticFeedback.impactOccurred('medium');
-});
+if (upgradeBtn && modal) {
+  upgradeBtn.addEventListener('click', () => {
+    modal.classList.remove('hidden');
+    if (tg) tg.HapticFeedback.impactOccurred('medium');
+  });
+}
 
-// Закрыть окно
-closeModalBtn.addEventListener('click', () => {
-  modal.classList.add('hidden');
-});
+if (closeModalBtn && modal) {
+  closeModalBtn.addEventListener('click', () => {
+    modal.classList.add('hidden');
+  });
+}
 
-// Снегопад (теперь снежинки не скапливаются наверху)
+// Снегопад
 function createSnow() {
   const flake = document.createElement('div');
   flake.classList.add('snowflake');
