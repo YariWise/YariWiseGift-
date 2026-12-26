@@ -95,12 +95,13 @@ const wheelArea = document.querySelector('.wheel-area');
 
 if (wheelArea) {
   const tickCount = 16;        // сколько иголочек по кругу
-  const radius = 121;         // на каком расстоянии от центра
+  const radius = 123;         // на каком расстоянии от центра
 
   for (let i = 0; i < tickCount; i++) {
     const tick = document.createElement('div');
     tick.classList.add('tick');
-    const angle = (360 / tickCount) * i; // ровно через 45 градусов
+    const angle = (360 / tickCount) * i + 22.5; // метки между секторами, чтобы не попадать под стрелку
+
     tick.style.transform = `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius}px)`;
     wheelArea.appendChild(tick);
   }
