@@ -1,43 +1,19 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мини-приложение</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Mini App</title>
+  <!-- Подключаем SDK Telegram -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- Экран 1: кнопка Upgrade -->
-  <div id="screen-start" class="screen">
-    <button id="upgradeBtn">Upgrade</button>
+  <div id="app">
+    <button id="helloBtn" class="btn">Привет</button>
+    <!-- Снежинки будут добавляться через JS -->
+    <div id="snow-container"></div>
   </div>
-
-  <!-- Экран 2: колесо со стрелкой -->
-  <div id="screen-wheel" class="screen hidden">
-    <div class="wheel-wrap">
-      <div id="wheel"></div>
-      <div id="winZone"></div>
-      <div class="arrow-wrap">
-        <div class="arrow"></div>
-      </div>
-    </div>
-
-    <div id="result"></div>
-
-    <div class="multipliers">
-      <button class="mult-btn active" data-mult="x1.1">x1.1</button>
-      <button class="mult-btn" data-mult="x1.5">x1.5</button>
-      <button class="mult-btn" data-mult="x2">x2</button>
-      <button class="mult-btn" data-mult="x3">x3</button>
-      <button class="mult-btn" data-mult="x5">x5</button>
-    </div>
-
-    <button id="spinBtn">Крутить</button>
-    <button id="backBtn">Назад</button>
-  </div>
-
   <script src="script.js"></script>
 </body>
 </html>
