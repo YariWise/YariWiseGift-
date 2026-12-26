@@ -242,6 +242,6 @@ body.spinning .btn-back {
   border-top-color: #2ecc71;
   border-right-color: #2ecc71;
   pointer-events: none;
-  z-index: 4;
+  z-index: 2;
 }
 
