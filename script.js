@@ -65,7 +65,7 @@ if (pointer && spinBtn) {
   const randomAngle = Math.random() * 360;
   rotation += turns * 360 + randomAngle;
 
-  pointer.style.transform = `rotate(\${rotation}deg)`;
+  pointer.style.transform = `rotate(${rotation}deg)`;
 
   setTimeout(() => {
     spinBtn.disabled = false;
