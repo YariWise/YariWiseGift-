@@ -1,3 +1,4 @@
+window.onerror = (msg, url, line) => alert('Ошибка: ' + msg + ' строка ' + line);
 const tg = window.Telegram.WebApp;
 tg.ready();
 
