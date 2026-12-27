@@ -264,3 +264,10 @@ body.spinning .btn-back {
   pointer-events: none;
 }
 
+/* Колесо чуть меньше и чуть выше */
+.wheel-area {
+  scale: 0.9;                 /* размер: 1 = как было, 0.9 = минус 10% */
+  transform-origin: center top; /* сжимается к верху, поэтому визуально поднимается */
+  margin-top: -10px;          /* дополнительный подъём вверх */
+}
+
