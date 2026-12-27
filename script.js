@@ -140,14 +140,42 @@ oddsBtns.forEach(btn => {
     if (!zone) return;
 
     if (btn.dataset.mult === '2') {
-      // 180° — нижняя половина
-      zone.style.background = 'conic-gradient(from 90deg, #2ecc71 0deg 180deg, transparent 180deg 360deg)';
-    } else {
-      // 120° — нижняя треть (33%)
-      zone.style.background = 'conic-gradient(from 120deg, #2ecc71 0deg 120deg, transparent 120deg 360deg)';
-    }
+  // 180° — нижняя половина
+  animateZone(180, 90);
+} else {
+  // 120° — нижняя треть (33%)
+  animateZone(120, 120);
+}
   });
 });
+
+// Плавная анимация выигрышной зоны
+let curSweep = 180;  // текущий размер зоны в градусах
+let curStart = 90;   // текущий стартовый угол
+let zoneAnim = null;
+
+function animateZone(targetSweep, targetStart) {
+  const zone = document.querySelector('.win-zone');
+  if (!zone) return;
+
+  cancelAnimationFrame(zoneAnim);
+  const fromSweep = curSweep;
+  const fromStart = curStart;
+  const t0 = performance.now();
+  const dur = 400; // длительность анимации в мс
+
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3); // плавное замедление в конце
+    curSweep = fromSweep + (targetSweep - fromSweep) * e;
+    curStart = fromStart + (targetStart - fromStart) * e;
+    zone.style.background =
+      `conic-gradient(from ${curStart}deg, #2ecc71 0deg ${curSweep}deg, transparent ${curSweep}deg 360deg)`;
+    if (p < 1) zoneAnim = requestAnimationFrame(step);
+  }
+  zoneAnim = requestAnimationFrame(step);
+}
+
 // Блокировка шансов во время вращения колеса
 let spinningCount = 0;
 const oddsBlock = document.querySelector('.odds');
