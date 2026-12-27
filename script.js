@@ -139,13 +139,14 @@ oddsBtns.forEach(btn => {
     const zone = document.querySelector('.win-zone');
     if (!zone) return;
 
-    if (btn.dataset.mult === '2') {
-  // 180° — нижняя половина
-  animateZone(180, 90);
-} else {
-  // 120° — нижняя треть (33%)
-  animateZone(120, 120);
-}
+   const zoneMap = {
+  '2': [180, 90],   // 50% — нижняя половина
+  '3': [120, 120],  // 33% — нижняя треть
+  '4': [90, 135],   // 25% — нижняя четверть
+};
+const conf = zoneMap[btn.dataset.mult];
+if (conf) animateZone(conf[0], conf[1]);
+
   });
 });
 
