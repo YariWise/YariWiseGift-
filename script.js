@@ -1,6 +1,8 @@
 const tg = window.Telegram.WebApp;
 tg.ready();
 
+let isSpinning = false; // крутится ли сейчас колесо
+
 const snowContainer = document.getElementById('snow-container');
 
 // ----- Общие элементы страниц -----
@@ -132,6 +134,7 @@ const oddsBtns = document.querySelectorAll('.odds-btn');
 
 oddsBtns.forEach(btn => {
   btn.addEventListener('click', () => {
+    if (isSpinning()) return;
     oddsBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
 
@@ -147,3 +150,22 @@ oddsBtns.forEach(btn => {
     }
   });
 });
+// Блокировка шансов во время вращения колеса
+let spinningCount = 0;
+const oddsBlock = document.querySelector('.odds');
+
+document.querySelectorAll('.wheel, .pointer').forEach(el => {
+  el.addEventListener('transitionstart', () => {
+    spinningCount++;
+    oddsBlock?.classList.add('locked');
+  });
+  el.addEventListener('transitionend', () => {
+    spinningCount = Math.max(0, spinningCount - 1);
+    if (spinningCount === 0) oddsBlock?.classList.remove('locked');
+  });
+});
+
+function isSpinning() {
+  return spinningCount > 0;
+}
+

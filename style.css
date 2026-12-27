@@ -259,4 +259,8 @@ body.spinning .btn-back {
   border: 2px solid #2ecc71;
 }
 
+.odds.locked {
+  opacity: 0.35;
+  pointer-events: none;
+}
 
