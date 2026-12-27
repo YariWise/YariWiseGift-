@@ -228,20 +228,35 @@ body.spinning .btn-back {
   cursor: default;
 }
 
-/* Зелёная выигрышная зона — половина колеса по чёрной полосе */
+/* Зелёная выигрышная зона — кольцо поверх чёрной полосы */
 .win-zone {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  box-sizing: border-box;
-  width: 260px;    /* было 256 */
-  height: 260px;   /* было 256 */
-  transform: translate(-50%, -50%) rotate(135deg);
+  inset: 0;
   border-radius: 50%;
-  border: 19px solid transparent;
-  border-top-color: #2ecc71;
-  border-right-color: #2ecc71;
+  background: conic-gradient(from 90deg, #2ecc71 0deg 180deg, transparent 180deg 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 109px, #000 110px 128px, transparent 129px);
+  mask: radial-gradient(circle, transparent 0 109px, #000 110px 128px, transparent 129px);
   pointer-events: none;
   z-index: 2;
 }
+
+/* Кнопки выбора шанса */
+.odds {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.odds-btn {
+  width: 90px;
+  padding: 10px 0;
+  font-weight: 600;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.odds-btn.active {
+  opacity: 1;
+  border: 2px solid #2ecc71;
+}
+
 

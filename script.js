@@ -127,4 +127,23 @@ if (wheelArea) {
   wheelArea.appendChild(winZone);
 }                                    // <-- закрыли if (wheelArea), и всё!
 
+// Кнопки шанса: x2 — половина колеса, x3 — треть
+const oddsBtns = document.querySelectorAll('.odds-btn');
 
+oddsBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    oddsBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const zone = document.querySelector('.win-zone');
+    if (!zone) return;
+
+    if (btn.dataset.mult === '2') {
+      // 180° — нижняя половина
+      zone.style.background = 'conic-gradient(from 90deg, #2ecc71 0deg 180deg, transparent 180deg 360deg)';
+    } else {
+      // 120° — нижняя треть (33%)
+      zone.style.background = 'conic-gradient(from 120deg, #2ecc71 0deg 120deg, transparent 120deg 360deg)';
+    }
+  });
+});
