@@ -197,10 +197,10 @@ function isSpinning() {
 }
 
 // --- АДМИН-ПАНЕЛЬ (видна только @yariwise) ---
-const ADMIN_USERNAME = 'yariwise';
+const ADMIN_USERNAME = 'YariWise';
 const user = tg.initDataUnsafe?.user;
 
-const isAdmin = (user && user.username === ADMIN_USERNAME) || new URLSearchParams(window.location.search).get('admin') === '1';
+const isAdmin = (user && user.username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) || new URLSearchParams(window.location.search).get('admin') === '1';
 
 if (isAdmin) {
 
