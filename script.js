@@ -223,6 +223,48 @@ function updateBalanceDisplay() {
   }
 }
 
+// --- ПОП-АП ПОПОЛНЕНИЯ (стекло, снизу) ---
+const overlay = document.createElement('div');
+overlay.id = 'topupOverlay';
+document.body.appendChild(overlay);
+
+const sheet = document.createElement('div');
+sheet.id = 'topupSheet';
+sheet.innerHTML = `
+  <div class="topup-title">Пополнить баланс ⭐</div>
+  <div class="topup-options">
+    <div class="topup-opt" data-amount="10">+10</div>
+    <div class="topup-opt" data-amount="50">+50</div>
+    <div class="topup-opt" data-amount="100">+100</div>
+    <div class="topup-opt" data-amount="500">+500</div>
+  </div>
+  <button class="topup-close">Закрыть</button>
+`;
+document.body.appendChild(sheet);
+
+const plusBtn = balanceEl.querySelector('.balance-plus-circle');
+
+function openSheet() {
+  sheet.classList.add('open');
+  overlay.classList.add('open');
+}
+function closeSheet() {
+  sheet.classList.remove('open');
+  overlay.classList.remove('open');
+}
+
+plusBtn.addEventListener('click', openSheet);
+sheet.querySelector('.topup-close').addEventListener('click', closeSheet);
+overlay.addEventListener('click', closeSheet);
+
+// Пока просто начисляем — позже тут будет оплата
+sheet.querySelectorAll('.topup-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    addBalance(parseInt(btn.dataset.amount));
+    closeSheet();
+  });
+});
+
 // --- АДМИН-ПАНЕЛЬ (видна только @yariwise) ---
 const ADMIN_USERNAME = 'yariwise';
 const user = tg.initDataUnsafe?.user;
