@@ -196,6 +196,26 @@ function isSpinning() {
   return spinningCount > 0;
 }
 
+// --- БАЛАНС (верхний правый угол) ---
+let balance = parseInt(localStorage.getItem('balance')) || 0;
+
+const balanceEl = document.createElement('div');
+balanceEl.id = 'balance';
+balanceEl.textContent = '⭐ ' + balance;
+document.body.appendChild(balanceEl);
+
+// Функция для изменения баланса — пригодится для колеса и апгрейдера
+function addBalance(amount) {
+  balance += amount;
+  localStorage.setItem('balance', balance);
+  balanceEl.textContent = '⭐ ' + balance;
+}
+
+// Плавное обновление цифры при изменении
+function updateBalanceDisplay() {
+  balanceEl.textContent = '⭐ ' + balance;
+}
+
 // --- АДМИН-ПАНЕЛЬ (видна только @yariwise) ---
 const ADMIN_USERNAME = 'yariwise';
 const user = tg.initDataUnsafe?.user;

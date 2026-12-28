@@ -333,3 +333,18 @@ body.spinning .btn-back {
   text-align: center;
 }
 #adminBtn, #adminPanel { touch-action: none; }
+
+#balance {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffd700;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 20px;
+  z-index: 9998; /* чуть ниже кнопки админки (9999), чтобы не перекрывала баланс */
+  pointer-events: none; /* не мешает тапать по элементам под ней */
+  font-family: sans-serif;
+}
