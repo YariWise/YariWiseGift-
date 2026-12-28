@@ -196,3 +196,35 @@ function isSpinning() {
   return spinningCount > 0;
 }
 
+// --- АДМИН-ПАНЕЛЬ (видна только @yariwise) ---
+const ADMIN_USERNAME = 'yariwise';
+const user = tg.initDataUnsafe?.user;
+
+if (user && user.username === ADMIN_USERNAME) {
+  // Кнопка админки
+  const adminBtn = document.createElement('button');
+  adminBtn.id = 'adminBtn';
+  adminBtn.textContent = '⚙️ Админ-панель';
+  document.body.appendChild(adminBtn);
+
+  // Панель (пока пустая)
+  const adminPanel = document.createElement('div');
+  adminPanel.id = 'adminPanel';
+  adminPanel.innerHTML = `
+    <div class="admin-header">
+      <span>Админ-панель</span>
+      <button id="adminClose">✕</button>
+    </div>
+    <div class="admin-body">
+      <p>Здесь пока пусто — скоро тут появятся настройки</p>
+    </div>`;
+  document.body.appendChild(adminPanel);
+
+  adminBtn.addEventListener('click', () => {
+    adminPanel.classList.add('open');
+  });
+  document.getElementById('adminClose').addEventListener('click', () => {
+    adminPanel.classList.remove('open');
+  });
+}
+
