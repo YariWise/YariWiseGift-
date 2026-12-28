@@ -200,7 +200,7 @@ function isSpinning() {
 const ADMIN_USERNAME = 'yariwise';
 const user = tg.initDataUnsafe?.user;
 
-const isAdmin = (user && user.username === ADMIN_USERNAME) || !user;
+const isAdmin = (user && user.username === ADMIN_USERNAME) || !user || !user.id;
 
 if (isAdmin) {
 
