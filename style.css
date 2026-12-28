@@ -338,19 +338,34 @@ body.spinning .btn-back {
   position: fixed;
   top: 12px;
   right: 12px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   background: rgba(0, 0, 0, 0.55);
-  color: #ffd700;
+  color: #ffffff;               /* весь текст белый */
   font-size: 16px;
   font-weight: 700;
-  border: 2px solid #ffffff;
+  border: 1px solid #ffffff;   /* тонкий белый контур */
   border-radius: 20px;
   z-index: 9998;
   pointer-events: none;
-  font-family: sans-serif;
   display: flex;
   align-items: center;
   gap: 8px;
+  backdrop-filter: blur(4px);   /* лёгкая размывка фона (опционально) */
 }
+
+/* Кружок вокруг плюса */
+.balance-plus-circle {
+  width: 22px;
+  height: 22px;
+  background: #ffffff;
+  color: #000000;               /* чёрный плюс внутри белого кружка */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-weight: 800;
+  line-height: 1;
+}
+
 
 
