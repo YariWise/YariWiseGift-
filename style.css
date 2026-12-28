@@ -332,3 +332,4 @@ body.spinning .btn-back {
   color: #ccc;
   text-align: center;
 }
+#adminBtn, #adminPanel { touch-action: none; }

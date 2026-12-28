@@ -224,10 +224,63 @@ if (isAdmin) {
   document.body.appendChild(adminPanel);
 
   adminBtn.addEventListener('click', () => {
-    adminPanel.classList.add('open');
-  });
+  if (adminBtn.dataset.moved === '1') {
+    adminBtn.dataset.moved = '0';
+    return;
+  }
+  adminPanel.classList.add('open');
+});
+
   document.getElementById('adminClose').addEventListener('click', () => {
     adminPanel.classList.remove('open');
   });
+    makeDraggable(adminBtn);
+  makeDraggable(adminPanel);
 }
 
+// --- Перетаскивание кнопки и панели ---
+function makeDraggable(el) {
+  if (!el) return;
+  let startX = 0, startY = 0, startLeft = 0, startTop = 0, dragging = false;
+
+  el.style.position = 'fixed';
+
+  el.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    const rect = el.getBoundingClientRect();
+    startLeft = rect.left;
+    startTop = rect.top;
+    el.setPointerCapture(e.pointerId);
+    el.style.transition = 'none';
+  });
+
+  el.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const newLeft = Math.min(Math.max(0, startLeft + e.clientX - startX), window.innerWidth - el.offsetWidth);
+    const newTop = Math.min(Math.max(0, startTop + e.clientY - startY), window.innerHeight - el.offsetHeight);
+    el.style.left = newLeft + 'px';
+    el.style.top = newTop + 'px';
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+  });
+
+  el.addEventListener('pointerup', (e) => {
+    if (Math.abs(e.clientX - startX) > 5 || Math.abs(e.clientY - startY) > 5) {
+      el.dataset.moved = '1';
+    }
+    dragging = false;
+    el.style.transition = 'left 0.3s ease, top 0.3s ease';
+    localStorage.setItem(el.id + '_pos', JSON.stringify({ left: el.style.left, top: el.style.top }));
+  });
+
+  const saved = localStorage.getItem(el.id + '_pos');
+  if (saved) {
+    const pos = JSON.parse(saved);
+    el.style.left = pos.left;
+    el.style.top = pos.top;
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+  }
+}
