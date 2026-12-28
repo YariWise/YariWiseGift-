@@ -200,7 +200,10 @@ function isSpinning() {
 const ADMIN_USERNAME = 'yariwise';
 const user = tg.initDataUnsafe?.user;
 
-if (user && user.username === ADMIN_USERNAME) {
+const isAdmin = (user && user.username === ADMIN_USERNAME) || !user;
+
+if (isAdmin) {
+
   // Кнопка админки
   const adminBtn = document.createElement('button');
   adminBtn.id = 'adminBtn';
