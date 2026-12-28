@@ -201,20 +201,20 @@ let balance = parseInt(localStorage.getItem('balance')) || 0;
 
 const balanceEl = document.createElement('div');
 balanceEl.id = 'balance';
-balanceEl.textContent = '⭐ ' + balance;
+balanceEl.innerHTML = '<span>+</span> ⭐ ' + balance;  // плюс слева
 document.body.appendChild(balanceEl);
 
-// Функция для изменения баланса — пригодится для колеса и апгрейдера
 function addBalance(amount) {
   balance += amount;
   localStorage.setItem('balance', balance);
-  balanceEl.textContent = '⭐ ' + balance;
+  balanceEl.textContent = '<span>+</span> ⭐ ' + balance; // тут тоже нужно обновить через innerHTML
 }
 
-// Плавное обновление цифры при изменении
+// Исправленная версия updateBalanceDisplay, чтобы плюс не пропадал
 function updateBalanceDisplay() {
-  balanceEl.textContent = '⭐ ' + balance;
+  balanceEl.innerHTML = '<span>+</span> ⭐ ' + balance;
 }
+
 
 // --- АДМИН-ПАНЕЛЬ (видна только @yariwise) ---
 const ADMIN_USERNAME = 'yariwise';
