@@ -200,15 +200,7 @@ function isSpinning() {
 const ADMIN_USERNAME = 'yariwise';
 const user = tg.initDataUnsafe?.user;
 
-// Запоминаем админ-режим на весь сайт
-const urlAdmin = new URLSearchParams(window.location.search).get('admin');
-if (urlAdmin === '1') {
-  localStorage.setItem('isAdmin', '1');
-} else if (urlAdmin === '0') {
-  localStorage.removeItem('isAdmin');
-}
-
-const isAdmin = (user && user.username && user.username.toLowerCase() === ADMIN_USERNAME) || localStorage.getItem('isAdmin') === '1';
+const isAdmin = user && user.username && user.username.toLowerCase() === ADMIN_USERNAME;
 
 if (isAdmin) {
 
